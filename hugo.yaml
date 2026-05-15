@@ -1,7 +1,7 @@
 baseURL: https://zengtianquan.github.io/medical-seo-blog/
 locale: zh-cn
 defaultContentLanguage: zh
-title: 医药SEO学习笔记
+title: 运营实战录
 theme: hugo-theme-stack
 hasCJKLanguage: true
 enableRobotsTXT: true
@@ -61,13 +61,14 @@ params:
   rssFullContent: true
 
   # 站点描述 - 用于 SEO
-  description: 记录医药行业SEO优化学习过程，分享实战经验与案例。
+  description: 记录SEO优化与运营实战的学习过程，分享可落地的经验与案例。
   keywords:
-    - 医药SEO
-    - 医疗SEO
     - SEO优化
+    - 运营实战
     - 搜索引擎优化
-    - 医药行业
+    - 用户增长
+    - 内容运营
+    - 数据分析
 
   # 侧边栏
   sidebar:
