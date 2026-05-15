@@ -1,0 +1,46 @@
+<!-- Baidu SEO Meta -->
+{{ with .Params.keywords }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{ else }}{{ with .Site.Params.keywords }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{ end }}{{ end }}
+
+<!-- Baidu Site Verification - 替换为你的验证码 -->
+<!-- <meta name="baidu-site-verification" content="code-你的验证码" /> -->
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ .Permalink }}">
+
+<!-- JSON-LD Structured Data -->
+{{ if .IsPage }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ .Title }}",
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05+08:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05+08:00" }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author.name | default "医药SEO学习者" }}"
+  },
+  "description": "{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}"
+}
+</script>
+{{ else }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ .Site.Title }}",
+  "url": "{{ .Site.BaseURL }}",
+  "description": "{{ .Site.Params.description }}"
+}
+</script>
+{{ end }}
+
+<!-- 禁止移动端自动检测电话号码 -->
+<meta name="format-detection" content="telephone=no">
+
+<!-- 百度适配：声明页面为PC端 -->
+<meta name="applicable-device" content="pc">

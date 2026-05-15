@@ -1,0 +1,145 @@
+baseURL: https://zengtianquan.github.io/medical-seo-blog/
+locale: zh-cn
+defaultContentLanguage: zh
+title: 医药SEO学习笔记
+theme: hugo-theme-stack
+hasCJKLanguage: true
+enableRobotsTXT: true
+enableEmoji: false
+
+# 分页
+paginate: 10
+paginatePath: page
+
+# 摘要长度
+summaryLength: 150
+
+# Sitemap 配置 - 百度友好
+sitemap:
+  changeFreq: daily
+  filename: sitemap.xml
+  priority: 0.5
+
+# 输出配置
+outputs:
+  home:
+    - HTML
+    - RSS
+  page:
+    - HTML
+  section:
+    - HTML
+    - RSS
+
+# 永久链接 - 百度推荐纯数字或简单路径
+permalinks:
+  post: /p/:slug/
+
+# 菜单
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 1
+    - identifier: posts
+      name: 文章
+      url: /p/
+      weight: 2
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 3
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 4
+
+params:
+  mainSections:
+    - post
+  rssFullContent: true
+
+  # 站点描述 - 用于 SEO
+  description: 记录医药行业SEO优化学习过程，分享实战经验与案例。
+  keywords:
+    - 医药SEO
+    - 医疗SEO
+    - SEO优化
+    - 搜索引擎优化
+    - 医药行业
+
+  # 侧边栏
+  sidebar:
+    compact: false
+    avatar: ""
+    emoji: ""
+
+  # 站点作者
+  author:
+    name: 医药SEO学习者
+
+  # 文章设置
+  article:
+    headingAnchor: true
+    math: false
+    toc: true
+    readingTime: true
+    license:
+      enabled: false
+
+  # 页脚
+  footer:
+    since: 2026
+
+  # 日期格式
+  dateFormat:
+    published: ":date_full"
+    lastUpdated: ":date_full"
+
+  # Open Graph / Twitter Card
+  opengraph:
+    twitter:
+      site: ""
+      card: summary_large_image
+
+  # 暗色模式
+  colorScheme:
+    toggle: true
+    default: auto
+
+  # 图片处理
+  imageProcessing:
+    content:
+      enabled: true
+    thumbnail:
+      enabled: true
+
+  # 百度自动推送
+  baiduAutoPush: true
+
+  # 评论 - 国内用 Twikoo/Waline
+  comments:
+    enabled: false
+    provider: "none"
+
+  # 首页 widget
+  widgets:
+    homepage:
+      - type: search
+      - type: archives
+        params:
+          limit: 10
+      - type: categories
+        params:
+          limit: 10
+      - type: tag-cloud
+        params:
+          limit: 10
+    page:
+      - type: toc
+
+# 分类法
+taxonomies:
+  category: categories
+  tag: tags
